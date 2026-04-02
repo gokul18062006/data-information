@@ -1,0 +1,249 @@
+:root {
+  --bg: #eef4f2;
+  --card: rgba(255, 255, 255, 0.78);
+  --ink: #102521;
+  --muted: #4a6a63;
+  --accent: #dd5f2f;
+  --accent-deep: #b9491f;
+  --good: #0f766e;
+  --bad: #b91c1c;
+  --line: rgba(16, 37, 33, 0.18);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: "Space Grotesk", sans-serif;
+  color: var(--ink);
+  background: radial-gradient(circle at 15% 10%, #ffe5d8 0%, transparent 28%),
+    radial-gradient(circle at 85% 15%, #d8f8ea 0%, transparent 34%),
+    linear-gradient(135deg, #f7fbfa 0%, #e8f0ed 100%);
+  min-height: 100vh;
+}
+
+.page {
+  position: relative;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 2rem 1rem 4rem;
+}
+
+.orb {
+  position: fixed;
+  z-index: -1;
+  width: 260px;
+  height: 260px;
+  border-radius: 50%;
+  filter: blur(40px);
+  opacity: 0.35;
+  animation: float 8s ease-in-out infinite;
+}
+
+.orb-a {
+  background: #f9b89c;
+  left: -60px;
+  top: 80px;
+}
+
+.orb-b {
+  background: #8ce0be;
+  right: -80px;
+  top: 200px;
+  animation-delay: 2s;
+}
+
+@keyframes float {
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-20px);
+  }
+}
+
+.hero {
+  animation: rise 0.8s ease-out;
+  margin-bottom: 1.5rem;
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(15px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.chip {
+  display: inline-block;
+  padding: 0.4rem 0.8rem;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  font-size: 0.82rem;
+  letter-spacing: 0.03em;
+  background: rgba(255, 255, 255, 0.7);
+}
+
+.hero h1 {
+  margin: 0.7rem 0 0.4rem;
+  font-family: "Sora", sans-serif;
+  font-size: clamp(1.65rem, 4vw, 2.5rem);
+}
+
+.subtext {
+  margin: 0;
+  color: var(--muted);
+  max-width: 780px;
+}
+
+.meta {
+  margin-top: 0.8rem;
+  color: var(--muted);
+  font-size: 0.92rem;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.card {
+  background: var(--card);
+  border: 1px solid var(--line);
+  backdrop-filter: blur(6px);
+  border-radius: 18px;
+  padding: 1rem;
+  box-shadow: 0 10px 40px rgba(16, 37, 33, 0.08);
+}
+
+.card.wide {
+  grid-column: 1 / -1;
+}
+
+.card h2 {
+  margin-top: 0;
+  font-family: "Sora", sans-serif;
+  font-size: 1.1rem;
+}
+
+form {
+  display: grid;
+  gap: 0.7rem;
+}
+
+input,
+button {
+  border-radius: 12px;
+  border: 1px solid var(--line);
+  padding: 0.75rem 0.85rem;
+  font: inherit;
+}
+
+input:focus {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px rgba(221, 95, 47, 0.17);
+}
+
+button {
+  cursor: pointer;
+  background: linear-gradient(135deg, var(--accent) 0%, #f38b56 100%);
+  color: #fff;
+  font-weight: 700;
+  border: none;
+}
+
+button:hover {
+  background: linear-gradient(135deg, var(--accent-deep) 0%, var(--accent) 100%);
+}
+
+.payment-grid {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.payment-grid input:first-child {
+  grid-column: span 2;
+}
+
+.payment-grid button {
+  grid-column: span 3;
+}
+
+.active-user {
+  margin-bottom: 0;
+  color: var(--muted);
+}
+
+.admin-columns {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.7rem;
+  margin-top: 0.7rem;
+}
+
+ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.45rem;
+}
+
+li {
+  display: grid;
+  grid-template-columns: 1fr auto auto;
+  gap: 0.4rem;
+  align-items: center;
+  padding: 0.45rem;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.7);
+  border: 1px solid rgba(16, 37, 33, 0.08);
+  font-size: 0.86rem;
+}
+
+.toast {
+  position: fixed;
+  right: 1rem;
+  bottom: 1rem;
+  max-width: 420px;
+  padding: 0.9rem 1rem;
+  border-radius: 12px;
+  color: #fff;
+  font-weight: 600;
+  box-shadow: 0 16px 28px rgba(0, 0, 0, 0.18);
+}
+
+.toast.success {
+  background: var(--good);
+}
+
+.toast.error {
+  background: var(--bad);
+}
+
+@media (max-width: 880px) {
+  .grid,
+  .admin-columns,
+  .payment-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .payment-grid input:first-child,
+  .payment-grid button {
+    grid-column: auto;
+  }
+
+  .toast {
+    left: 1rem;
+    right: 1rem;
+    max-width: none;
+  }
+}
